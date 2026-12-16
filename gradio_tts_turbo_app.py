@@ -2,7 +2,7 @@ import random
 import numpy as np
 import torch
 import gradio as gr
-from chatterbox.tts_turbo import ChatterboxTurboTTS
+from revoices.tts_turbo import RevoicesTurboTTS
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -75,8 +75,8 @@ def set_seed(seed: int):
 
 
 def load_model():
-    print(f"Loading Chatterbox-Turbo on {DEVICE}...")
-    model = ChatterboxTurboTTS.from_pretrained(DEVICE)
+    print(f"Loading REVOICES Turbo on {DEVICE}...")
+    model = RevoicesTurboTTS.from_pretrained(DEVICE)
     return model
 
 
@@ -93,7 +93,7 @@ def generate(
         norm_loudness
 ):
     if model is None:
-        model = ChatterboxTurboTTS.from_pretrained(DEVICE)
+        model = RevoicesTurboTTS.from_pretrained(DEVICE)
 
     if seed_num != 0:
         set_seed(int(seed_num))
@@ -111,8 +111,8 @@ def generate(
     return (model.sr, wav.squeeze(0).numpy())
 
 
-with gr.Blocks(title="Chatterbox Turbo", css=CUSTOM_CSS) as demo:
-    gr.Markdown("# ⚡ Chatterbox Turbo")
+with gr.Blocks(title="REVOICES Turbo", css=CUSTOM_CSS) as demo:
+    gr.Markdown("# ⚡ REVOICES Turbo")
 
     model_state = gr.State(None)
 

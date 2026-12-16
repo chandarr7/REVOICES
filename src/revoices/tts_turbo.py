@@ -108,7 +108,7 @@ class Conditionals:
         return cls(T3Cond(**kwargs['t3']), kwargs['gen'])
 
 
-class ChatterboxTurboTTS:
+class RevoicesTurboTTS:
     ENC_COND_LEN = 15 * S3_SR
     DEC_COND_LEN = 10 * S3GEN_SR
 
@@ -133,7 +133,7 @@ class ChatterboxTurboTTS:
         self.watermarker = perth.PerthImplicitWatermarker()
 
     @classmethod
-    def from_local(cls, ckpt_dir, device, nano=False) -> 'ChatterboxTurboTTS':
+    def from_local(cls, ckpt_dir, device, nano=False) -> 'RevoicesTurboTTS':
         ckpt_dir = Path(ckpt_dir)
 
         # Always load to CPU first for non-CUDA devices to handle CUDA-saved models
@@ -189,7 +189,7 @@ class ChatterboxTurboTTS:
                    model_label="Nano" if nano else "Turbo")
 
     @classmethod
-    def from_pretrained(cls, device, nano=False) -> 'ChatterboxTurboTTS':
+    def from_pretrained(cls, device, nano=False) -> 'RevoicesTurboTTS':
         # Check if MPS is available on macOS
         if device == "mps" and not torch.backends.mps.is_available():
             if not torch.backends.mps.is_built():

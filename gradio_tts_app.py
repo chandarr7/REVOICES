@@ -2,7 +2,7 @@ import random
 import numpy as np
 import torch
 import gradio as gr
-from chatterbox.tts import ChatterboxTTS
+from revoices.tts import RevoicesTTS
 
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -17,13 +17,13 @@ def set_seed(seed: int):
 
 
 def load_model():
-    model = ChatterboxTTS.from_pretrained(DEVICE)
+    model = RevoicesTTS.from_pretrained(DEVICE)
     return model
 
 
 def generate(model, text, audio_prompt_path, exaggeration, temperature, seed_num, cfgw, min_p, top_p, repetition_penalty):
     if model is None:
-        model = ChatterboxTTS.from_pretrained(DEVICE)
+        model = RevoicesTTS.from_pretrained(DEVICE)
 
     if seed_num != 0:
         set_seed(int(seed_num))

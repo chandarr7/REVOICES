@@ -2,11 +2,14 @@ import random
 import os
 import numpy as np
 import torch
-from chatterbox.mtl_tts import ChatterboxMultilingualTTS, SUPPORTED_LANGUAGES
+from revoices.mtl_tts import RevoicesMultilingualTTS, SUPPORTED_LANGUAGES
 import gradio as gr
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-T3_MODEL = os.getenv("CHATTERBOX_MULTILINGUAL_T3_MODEL", "v2")
+T3_MODEL = os.getenv(
+    "REVOICES_MULTILINGUAL_T3_MODEL",
+    os.getenv("CHATTERBOX_MULTILINGUAL_T3_MODEL", "v2"),
+)
 print(f"🚀 Running on device: {DEVICE}")
 print(f"Using multilingual T3 model: {T3_MODEL}")
 
@@ -137,13 +140,13 @@ def get_supported_languages_display() -> str:
 
 
 def get_or_load_model():
-    """Loads the ChatterboxMultilingualTTS model if it hasn't been loaded already,
+    """Loads the RevoicesMultilingualTTS model if it hasn't been loaded already,
     and ensures it's on the correct device."""
     global MODEL
     if MODEL is None:
         print("Model not loaded, initializing...")
         try:
-            MODEL = ChatterboxMultilingualTTS.from_pretrained(DEVICE, t3_model=T3_MODEL)
+            MODEL = RevoicesMultilingualTTS.from_pretrained(DEVICE, t3_model=T3_MODEL)
             if hasattr(MODEL, 'to') and str(MODEL.device) != DEVICE:
                 MODEL.to(DEVICE)
             print(f"Model loaded successfully. Internal device: {getattr(MODEL, 'device', 'N/A')}")
@@ -188,7 +191,7 @@ def generate_tts_audio(
     cfgw_input: float = 0.5
 ) -> tuple[int, np.ndarray]:
     """
-    Generate high-quality speech audio from text using Chatterbox Multilingual model with optional reference audio styling.
+    Generate high-quality speech audio from text using REVOICES Multilingual model with optional reference audio styling.
     Supported languages: English, French, German, Spanish, Italian, Portuguese, and Hindi.
     
     This tool synthesizes natural-sounding speech from input text. When a reference audio file 
@@ -242,7 +245,7 @@ def generate_tts_audio(
 with gr.Blocks() as demo:
     gr.Markdown(
         """
-        # Chatterbox Multilingual Demo
+        # REVOICES Multilingual Demo
         Generate high-quality multilingual speech from text with reference audio styling, supporting 23 languages.
         """
     )
@@ -259,7 +262,7 @@ with gr.Blocks() as demo:
             )
             
             language_id = gr.Dropdown(
-                choices=list(ChatterboxMultilingualTTS.get_supported_languages().keys()),
+                choices=list(RevoicesMultilingualTTS.get_supported_languages().keys()),
                 value=initial_lang,
                 label="Language",
                 info="Select the language for text-to-speech synthesis"

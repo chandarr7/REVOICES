@@ -1,8 +1,8 @@
 import torchaudio as ta
 import torch
 from pathlib import Path
-from chatterbox.tts import ChatterboxTTS
-from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+from revoices.tts import RevoicesTTS
+from revoices.mtl_tts import RevoicesMultilingualTTS
 
 # Automatically detect the best available device
 if torch.cuda.is_available():
@@ -14,15 +14,15 @@ else:
 
 print(f"Using device: {device}")
 
-model = ChatterboxTTS.from_pretrained(device=device)
+model = RevoicesTTS.from_pretrained(device=device)
 
 text = "Ezreal and Jinx teamed up with Ahri, Yasuo, and Teemo to take down the enemy's Nexus in an epic late-game pentakill."
 wav = model.generate(text)
 ta.save("test-1.wav", wav, model.sr)
 
-multilingual_model = ChatterboxMultilingualTTS.from_pretrained(device=device)
+multilingual_model = RevoicesMultilingualTTS.from_pretrained(device=device)
 # v2 is the default. Pass t3_model="v3" to use the v3 multilingual checkpoint.
-text = "Bonjour, comment ça va? Ceci est le modèle de synthèse vocale multilingue Chatterbox, il prend en charge 23 langues."
+text = "Bonjour, comment ça va? Ceci est le modèle de synthèse vocale multilingue REVOICES, il prend en charge 23 langues."
 wav = multilingual_model.generate(text, language_id="fr")
 ta.save("test-2.wav", wav, multilingual_model.sr)
 

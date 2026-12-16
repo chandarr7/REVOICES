@@ -14,13 +14,15 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
+The installation provides the `revoices` Python package.
+
 Generate a WAV file on a CPU with the English Nano model.
 
 ```python
 import torchaudio
-from chatterbox.tts_turbo import ChatterboxTurboTTS
+from revoices.tts_turbo import RevoicesTurboTTS
 
-model = ChatterboxTurboTTS.from_pretrained(device="cpu", nano=True)
+model = RevoicesTurboTTS.from_pretrained(device="cpu", nano=True)
 audio = model.generate("Hello from REVOICES.")
 torchaudio.save("revoices.wav", audio, model.sr)
 ```

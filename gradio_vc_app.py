@@ -1,12 +1,12 @@
 import torch
 import gradio as gr
-from chatterbox.vc import ChatterboxVC
+from revoices.vc import RevoicesVC
 
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
-model = ChatterboxVC.from_pretrained(DEVICE)
+model = RevoicesVC.from_pretrained(DEVICE)
 def generate(audio, target_voice_path):
     wav = model.generate(
         audio, target_voice_path=target_voice_path,
