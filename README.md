@@ -1,7 +1,5 @@
 # REVOICES
 
-REVOICES is a Python project for running text-to-speech and voice conversion locally. It is based on [Chatterbox by Resemble AI](https://github.com/resemble-ai/chatterbox) and includes Python examples and Gradio interfaces.
-
 ## Get started
 
 Use Python 3.11 and Git. The first model run needs an internet connection to download pretrained weights from Hugging Face.
