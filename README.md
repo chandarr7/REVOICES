@@ -35,8 +35,3 @@ torchaudio.save("revoices.wav", audio, model.sr)
 
 Run an interface with Python, for example `python gradio_tts_turbo_app.py`. Some example scripts default to CUDA or require a reference audio file. For the [macOS example](example_for_mac.py), set `AUDIO_PROMPT_PATH` to your reference WAV before running it.
 
-Use reference recordings you have permission to use. The generation code applies Resemble AI's [Perth watermark](https://github.com/resemble-ai/Perth).
-
-## Attribution and license
-
-The Chatterbox source code, models, and bundled examples originate with Resemble AI. The source code is distributed under the [MIT License](LICENSE), which retains Resemble AI's copyright notice. For research citations and model documentation, see the [upstream Chatterbox repository](https://github.com/resemble-ai/chatterbox).
